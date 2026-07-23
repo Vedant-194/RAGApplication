@@ -274,3 +274,11 @@ Current tests cover:
 - Add user authentication and user-specific document isolation
 - Add OpenAI or Anthropic providers behind the existing provider registry
 - Add LLM-as-judge or embedding-based RAG evaluation
+
+## Project Study Guide
+
+The Word guide below explains the architecture, ingestion flow, RAG chat flow, persistence boundaries, Postman demonstration steps, method catalog, and source/configuration commentary:
+
+```text
+artifacts/RAG_Application_Deep_Dive_Guide.docx
+```
