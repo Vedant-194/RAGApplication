@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rag-application
+  datasource:
+    url: jdbc:mysql://localhost:3306/ragdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+    username: raguser
+    password: ragpass
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 50MB
+  ai:
+    model:
+      chat: ollama
+      embedding: ollama
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: codellama
+          temperature: 0.2
+      embedding:
+        options:
+          model: mxbai-embed-large
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+            platform: mysql
+
+rag:
+  safety:
+    blocked-words: [ "sex", "foreplay", "intimacy" ]
+    failure-response: "I cannot help with that request."
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: INFO
+
+

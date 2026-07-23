@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enterprise RAG Knowledge Assistant</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <aside class="sidebar">
+            <div>
+                <p class="eyebrow">Spring AI Portfolio System</p>
+                <h1>Enterprise RAG Knowledge Assistant</h1>
+            </div>
+            <nav class="tabs" aria-label="Workspace">
+                <button class="tab active" data-tab="chat">Chat</button>
+                <button class="tab" data-tab="documents">Documents</button>
+                <button class="tab" data-tab="evaluation">Evaluation</button>
+            </nav>
+            <a class="swagger-link" href="/swagger-ui/index.html" target="_blank" rel="noreferrer">Open Swagger UI</a>
+        </aside>
+
+        <section class="workspace">
+            <section id="chat" class="panel active" aria-label="Chat">
+                <header class="panel-header">
+                    <div>
+                        <p class="eyebrow">Source-grounded answers</p>
+                        <h2>Chat</h2>
+                    </div>
+                    <label class="field compact">
+                        <span>Conversation</span>
+                        <input id="conversationId" value="portfolio-demo">
+                    </label>
+                </header>
+
+                <div id="messages" class="messages"></div>
+
+                <form id="chatForm" class="composer">
+                    <input id="messageInput" placeholder="Ask a question about ingested documents" required>
+                    <button type="submit" data-mode="standard">Send</button>
+                    <button type="submit" data-mode="stream">Stream</button>
+                </form>
+            </section>
+
+            <section id="documents" class="panel" aria-label="Documents">
+                <header class="panel-header">
+                    <div>
+                        <p class="eyebrow">Knowledge base</p>
+                        <h2>Documents</h2>
+                    </div>
+                </header>
+
+                <form id="textIngestForm" class="stack">
+                    <label class="field">
+                        <span>Source name</span>
+                        <input id="textSource" placeholder="manual-note">
+                    </label>
+                    <label class="field">
+                        <span>Document text</span>
+                        <textarea id="textContent" rows="8" placeholder="Paste document content here" required></textarea>
+                    </label>
+                    <button type="submit">Ingest Text</button>
+                </form>
+
+                <form id="fileIngestForm" class="stack">
+                    <label class="field">
+                        <span>Upload files</span>
+                        <input id="fileInput" type="file" multiple>
+                    </label>
+                    <button type="submit">Upload Files</button>
+                </form>
+
+                <pre id="documentStatus" class="status"></pre>
+            </section>
+
+            <section id="evaluation" class="panel" aria-label="Evaluation">
+                <header class="panel-header">
+                    <div>
+                        <p class="eyebrow">RAG quality checks</p>
+                        <h2>Evaluation Dashboard</h2>
+                    </div>
+                </header>
+
+                <form id="evaluationForm" class="stack">
+                    <label class="field">
+                        <span>Evaluation cases</span>
+                        <textarea id="evaluationCases" rows="12" required>[
+  {
+    "question": "What does Spring AI connect Java apps to?",
+    "expectedAnswer": "Spring AI connects Java applications to LLMs and vector stores."
+  }
+]</textarea>
+                    </label>
+                    <button type="submit">Run Evaluation</button>
+                </form>
+
+                <div class="metrics">
+                    <div><span id="totalCases">0</span><small>Cases</small></div>
+                    <div><span id="groundedRate">0</span><small>Grounded Rate</small></div>
+                    <div><span id="coverage">0</span><small>Term Coverage</small></div>
+                    <div><span id="latency">0 ms</span><small>Avg Latency</small></div>
+                </div>
+                <div id="evaluationResults" class="results"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
