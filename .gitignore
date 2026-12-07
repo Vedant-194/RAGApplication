@@ -1,0 +1,16 @@
+target/
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+.idea/
+*.iml
+.vscode/
+
+.env
+*.log
+hs_err_pid*
+replay_pid*
+
+uploads/
+vector-store.json
+CHECKPOINT.md
