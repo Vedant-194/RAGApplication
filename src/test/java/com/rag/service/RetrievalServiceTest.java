@@ -13,6 +13,7 @@ import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.ai.vectorstore.filter.Filter;
 
+/** Verifies retrieval results are mapped to source citations. */
 class RetrievalServiceTest {
 
     @Test

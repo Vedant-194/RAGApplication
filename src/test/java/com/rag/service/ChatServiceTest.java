@@ -19,6 +19,7 @@ import com.rag.model.Citation;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.client.ChatClient;
 
+/** Verifies chat routing, conversation handling, and response behavior. */
 class ChatServiceTest {
 
     @Test

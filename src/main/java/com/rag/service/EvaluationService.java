@@ -16,6 +16,7 @@ import com.rag.model.EvaluationResult;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+/** Runs evaluation cases and aggregates answer quality and latency metrics. */
 @Service
 public class EvaluationService {
 

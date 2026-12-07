@@ -21,6 +21,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.util.StreamUtils;
 
+/** Configures chat clients, conversation memory, retrieval, and model safety. */
 @Configuration
 @EnableConfigurationProperties(AiConfig.RagSafetyProperties.class)
 public class AiConfig {
@@ -67,6 +68,20 @@ public class AiConfig {
                 .build();
     }
 
+    @Bean("ollamaGeneral")
+    public ChatClient ollamaGeneralChatClient(ChatModel chatModel, ChatMemory chatMemory) {
+        return ChatClient.builder(chatModel)
+                .defaultSystem("""
+                        You are a friendly assistant in a document question-answering application.
+                        Reply naturally and briefly to greetings, small talk, and questions about what you can do.
+                        Be clear that you are an AI assistant and do not claim physical activities or experiences.
+                        For questions about the user's documents, explain that you can answer those using the
+                        documents they have added.
+                        """)
+                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
+                .build();
+    }
+
     private String loadSystemPrompt(ResourceLoader resourceLoader) {
         Resource resource = resourceLoader.getResource("classpath:prompts/rag-system-prompt.st");
         try (var inputStream = resource.getInputStream()) {
@@ -77,6 +92,7 @@ public class AiConfig {
         }
     }
 
+    /** Holds configurable safeguards for model-generated responses. */
     @ConfigurationProperties(prefix = "rag.safety")
     public record RagSafetyProperties(
             List<String> blockedWords,

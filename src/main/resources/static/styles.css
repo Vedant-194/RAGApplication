@@ -140,6 +140,33 @@ button:hover {
     width: min(360px, 100%);
 }
 
+.conversation-controls {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    width: min(520px, 100%);
+}
+
+.conversation-controls .field {
+    flex: 1;
+    min-width: 0;
+}
+
+.conversation-controls small {
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.secondary-button {
+    flex: 0 0 auto;
+    color: var(--brand);
+    background: var(--soft);
+}
+
+.secondary-button:hover {
+    color: #ffffff;
+}
+
 input,
 textarea {
     width: 100%;
@@ -278,6 +305,10 @@ textarea {
 
     .sidebar {
         min-height: auto;
+    }
+
+    .conversation-controls {
+        width: 100%;
     }
 
     .panel-header,

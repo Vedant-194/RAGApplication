@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
+/** Parses, chunks, and indexes text and uploaded documents. */
 @Service
 public class DocumentIngestionService {
 
@@ -90,6 +91,7 @@ public class DocumentIngestionService {
         return StringUtils.hasText(source) ? source : "manual-input";
     }
 
+    /** Summarizes the result of indexing one document source. */
     public record IngestionResult(String source, int chunksAdded, Instant timestamp) {
     }
 }

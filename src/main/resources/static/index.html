@@ -28,10 +28,14 @@
                         <p class="eyebrow">Source-grounded answers</p>
                         <h2>Chat</h2>
                     </div>
-                    <label class="field compact">
-                        <span>Conversation</span>
-                        <input id="conversationId" value="portfolio-demo">
-                    </label>
+                    <div class="conversation-controls">
+                        <label class="field compact">
+                            <span>Conversation ID</span>
+                            <input id="conversationId" readonly aria-describedby="conversationHelp">
+                            <small id="conversationHelp">Generated automatically for this tab.</small>
+                        </label>
+                        <button id="newConversationButton" type="button" class="secondary-button">New conversation</button>
+                    </div>
                 </header>
 
                 <div id="messages" class="messages"></div>

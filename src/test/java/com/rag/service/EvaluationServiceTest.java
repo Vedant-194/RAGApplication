@@ -16,6 +16,7 @@ import com.rag.model.EvaluationRequest;
 import com.rag.model.EvaluationResponse;
 import org.junit.jupiter.api.Test;
 
+/** Verifies evaluation responses and their aggregate metrics. */
 class EvaluationServiceTest {
 
     @Test

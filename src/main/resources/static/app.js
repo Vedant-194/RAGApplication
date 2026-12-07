@@ -8,6 +8,37 @@ const textIngestForm = document.querySelector("#textIngestForm");
 const fileIngestForm = document.querySelector("#fileIngestForm");
 const documentStatus = document.querySelector("#documentStatus");
 const evaluationForm = document.querySelector("#evaluationForm");
+const newConversationButton = document.querySelector("#newConversationButton");
+const conversationStorageKey = "rag.conversationId";
+
+function createConversationId() {
+    return crypto.randomUUID();
+}
+
+function saveConversationId(conversationId) {
+    conversationInput.value = conversationId;
+    try {
+        sessionStorage.setItem(conversationStorageKey, conversationId);
+    }
+    catch (error) {
+        // The in-memory ID still works if browser storage is unavailable.
+    }
+}
+
+let conversationId;
+try {
+    conversationId = sessionStorage.getItem(conversationStorageKey);
+}
+catch (error) {
+    conversationId = null;
+}
+saveConversationId(conversationId || createConversationId());
+
+newConversationButton.addEventListener("click", () => {
+    saveConversationId(createConversationId());
+    messages.replaceChildren();
+    messageInput.focus();
+});
 
 tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -83,7 +114,7 @@ async function sendStandardChat(message) {
         body: JSON.stringify(chatPayload(message))
     });
     const data = await response.json();
-    conversationInput.value = data.conversationId;
+    saveConversationId(data.conversationId);
     addMessage("assistant", data.answer, data.citations);
 }
 
@@ -123,7 +154,7 @@ function handleStreamEvent(rawEvent, contentElement, citationsElement) {
         .forEach((dataLine) => {
             const event = JSON.parse(dataLine);
             if (event.type === "metadata") {
-                conversationInput.value = event.conversationId;
+                saveConversationId(event.conversationId);
                 citationsElement.innerHTML = renderCitations(event.citations);
             }
             if (event.type === "token") {

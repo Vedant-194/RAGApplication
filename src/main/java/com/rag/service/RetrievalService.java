@@ -10,6 +10,7 @@ import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+/** Searches indexed documents and formats the matching passages as citations. */
 @Service
 public class RetrievalService {
 

@@ -2,6 +2,7 @@ package com.rag.model;
 
 import java.util.List;
 
+/** Captures the answer and quality metrics for one evaluated question. */
 public record EvaluationResult(
         String question,
         String expectedAnswer,
