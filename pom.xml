@@ -19,6 +19,7 @@
 
     <properties>
         <java.version>17</java.version>
+        <!-- Keep Spring AI dependencies aligned through the imported BOM below. -->
         <spring-ai.version>1.0.8</spring-ai.version>
     </properties>
 
@@ -48,6 +49,7 @@
             <artifactId>spring-boot-starter-jdbc</artifactId>
         </dependency>
 
+        <!-- Ollama provides the local chat and embedding model integrations. -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-ollama</artifactId>
@@ -64,6 +66,7 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-advisors-vector-store</artifactId>
         </dependency>
+        <!-- Document readers for uploaded PDF, DOCX, text, and other supported formats. -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-tika-document-reader</artifactId>

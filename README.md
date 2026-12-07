@@ -13,6 +13,8 @@ Spring Boot + Spring AI RAG application with local Ollama models, document inges
 - MySQL-backed JDBC conversation memory
 - Swagger/OpenAPI documentation
 - Static portfolio UI served by Spring Boot
+- Automatically generated conversation IDs with a one-click new conversation action
+- Separate handling for common small-talk messages and document-grounded questions
 - Initial RAG evaluation metrics
 - Focused automated tests
 
@@ -99,6 +101,10 @@ It includes:
 - Document ingestion tab for pasted text and uploaded files
 - Evaluation dashboard tab with metrics
 - Swagger UI link
+- Automatic conversation ID management for the current browser tab
+- A new-conversation action to start with fresh chat history
+
+Common greetings and assistant-oriented questions use a conversational response path. Questions about ingested content continue through document retrieval and source-grounded answering.
 
 No npm build step is required. Spring Boot serves the files automatically.
 
@@ -266,6 +272,8 @@ Current tests cover:
 - The evaluation dashboard uses deterministic first-pass metrics, not an LLM judge.
 - Live app startup requires Docker Desktop, MySQL, Ollama, and the configured models.
 
+MySQL stores conversation history in a named Docker volume. The vector store is in memory, so indexed documents must be ingested again after an application restart.
+
 ## Recommended Next Improvements
 
 - Replace `SimpleVectorStore` with PGVector
@@ -274,11 +282,3 @@ Current tests cover:
 - Add user authentication and user-specific document isolation
 - Add OpenAI or Anthropic providers behind the existing provider registry
 - Add LLM-as-judge or embedding-based RAG evaluation
-
-## Project Study Guide
-
-The Word guide below explains the architecture, ingestion flow, RAG chat flow, persistence boundaries, Postman demonstration steps, method catalog, and source/configuration commentary:
-
-```text
-artifacts/RAG_Application_Deep_Dive_Guide.docx
-```
